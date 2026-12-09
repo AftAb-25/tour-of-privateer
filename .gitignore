@@ -1,0 +1,6 @@
+*.exe
+*.test
+*.out
+tour-of-privateer
+.DS_Store
+.vscode/

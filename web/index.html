@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Tour of Privateer (pvtr)</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">POC</span>
+      <h1>Tour of Privateer</h1>
+      <span class="subtitle">Interactive CLI &amp; SDK Guide</span>
+    </div>
+    <nav class="track-tabs" aria-label="Track filter">
+      <button class="tab active" data-track="all">All (5)</button>
+      <button class="tab" data-track="cli">Part 1: CLI</button>
+      <button class="tab" data-track="sdk">Part 2: SDK</button>
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="sidebar-title">Lessons</div>
+      <ul id="lesson-list" class="lesson-list"></ul>
+    </aside>
+
+    <section class="lesson-pane">
+      <div class="lesson-meta">
+        <span id="lesson-track" class="pill">CLI</span>
+        <span id="lesson-progress" class="progress">1 / 5</span>
+      </div>
+      <h2 id="lesson-title">Loading...</h2>
+      <p id="lesson-summary" class="summary"></p>
+      <div id="lesson-concepts" class="concepts"></div>
+      <div id="lesson-body" class="lesson-body"></div>
+      <details class="hint-box">
+        <summary>Need a hint?</summary>
+        <p id="lesson-hint"></p>
+      </details>
+      <div class="lesson-nav">
+        <button id="prev-btn" class="btn secondary">&larr; Previous</button>
+        <button id="next-btn" class="btn secondary">Next &rarr;</button>
+      </div>
+    </section>
+
+    <section class="runner-pane">
+      <div class="editor-header">
+        <span id="editor-label">Interactive Sandbox</span>
+        <div class="editor-actions">
+          <button id="reset-btn" class="btn secondary" title="Reset snippet">Reset</button>
+          <button id="run-btn" class="btn primary" title="Run (Ctrl+Enter)">&#9654; Run</button>
+        </div>
+      </div>
+      <textarea id="code-editor" spellcheck="false" aria-label="Code or config editor"></textarea>
+      <div class="output-header">
+        <span>Output</span>
+        <span id="run-status" class="status-badge">Ready</span>
+      </div>
+      <pre id="output-box" class="output-box">Click Run (or press Ctrl+Enter) to execute this step.</pre>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
