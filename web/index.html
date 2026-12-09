@@ -1,66 +1,227 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A Tour of Privateer (pvtr)</title>
+  <meta name="description" content="Interactive Tour of Privateer (pvtr) and privateer-sdk learning platform." />
+  <title>Tour of Privateer — Interactive CLI &amp; SDK Guide</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-workspace">Skip to content</a>
+
   <header class="topbar">
-    <div class="brand">
-      <span class="badge">POC</span>
-      <h1>Tour of Privateer</h1>
-      <span class="subtitle">Interactive CLI &amp; SDK Guide</span>
+    <div class="topbar-left">
+      <button id="sidebar-toggle" class="icon-btn mobile-only" type="button" aria-label="Toggle lessons menu" aria-expanded="false" aria-controls="sidebar-drawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.4 12 22.8C16.6 21.4 20 16.8 20 11.5V5.5L12 2Z" stroke="currentColor" stroke-width="1.8" fill="currentColor" fill-opacity="0.14"/>
+            <path d="M9 12.2L11.1 14.3L15.4 9.7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>Tour of Privateer</h1>
+            <span class="badge">POC</span>
+          </div>
+          <span class="subtitle">Interactive <code>pvtr</code> CLI &amp; SDK Guide</span>
+        </div>
+      </div>
     </div>
-    <nav class="track-tabs" aria-label="Track filter">
-      <button class="tab active" data-track="all">All (5)</button>
-      <button class="tab" data-track="cli">Part 1: CLI</button>
-      <button class="tab" data-track="sdk">Part 2: SDK</button>
+
+    <nav class="track-tabs" role="tablist" aria-label="Curriculum track filter">
+      <button class="tab active" type="button" role="tab" aria-selected="true" data-track="all">All <span class="tab-count" data-count="all">5</span></button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-track="cli">Part 1: CLI <span class="tab-count" data-count="cli">3</span></button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-track="sdk">Part 2: SDK <span class="tab-count" data-count="sdk">2</span></button>
     </nav>
+
+    <div class="topbar-right">
+      <div id="env-status-pill" class="env-pill" title="Checking local pvtr environment...">
+        <span class="env-dot" aria-hidden="true"></span>
+        <span id="env-status-text">Checking env…</span>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch color theme" title="Toggle light/dark theme">
+        <svg id="theme-icon-sun" class="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg id="theme-icon-moon" class="theme-icon hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
   </header>
 
-  <main class="workspace">
-    <aside class="sidebar">
-      <div class="sidebar-title">Lessons</div>
+  <div class="mobile-pane-switcher" role="tablist" aria-label="Workspace view">
+    <button class="pane-tab active" type="button" role="tab" aria-selected="true" data-pane="lesson">Lesson Guide</button>
+    <button class="pane-tab" type="button" role="tab" aria-selected="false" data-pane="runner">Interactive Sandbox</button>
+  </div>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+  <main id="main-workspace" class="workspace" data-mobile-pane="lesson">
+    <aside id="sidebar-drawer" class="sidebar" aria-label="Lesson navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-heading-row">
+          <span class="sidebar-title">Curriculum</span>
+          <button id="sidebar-close" class="icon-btn mobile-only" type="button" aria-label="Close lessons menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="overall-progress">
+          <div class="overall-progress-meta">
+            <span id="completed-label">0 / 5 completed</span>
+            <button id="reset-progress-btn" class="text-link hidden" type="button">Reset progress</button>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Course completion" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="progress-bar-container">
+            <div id="progress-bar-fill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
       <ul id="lesson-list" class="lesson-list"></ul>
     </aside>
 
-    <section class="lesson-pane">
-      <div class="lesson-meta">
-        <span id="lesson-track" class="pill">CLI</span>
-        <span id="lesson-progress" class="progress">1 / 5</span>
+    <section id="lesson-pane" class="lesson-pane" aria-label="Lesson content">
+      <div id="lesson-loading" class="loading-skeleton" aria-live="polite">
+        <div class="skel skel-sm"></div>
+        <div class="skel skel-lg"></div>
+        <div class="skel skel-md"></div>
+        <div class="skel skel-block"></div>
+        <div class="skel skel-block"></div>
       </div>
-      <h2 id="lesson-title">Loading...</h2>
-      <p id="lesson-summary" class="summary"></p>
-      <div id="lesson-concepts" class="concepts"></div>
-      <div id="lesson-body" class="lesson-body"></div>
-      <details class="hint-box">
-        <summary>Need a hint?</summary>
-        <p id="lesson-hint"></p>
-      </details>
-      <div class="lesson-nav">
-        <button id="prev-btn" class="btn secondary">&larr; Previous</button>
-        <button id="next-btn" class="btn secondary">Next &rarr;</button>
+
+      <div id="lesson-error" class="error-state hidden" role="alert">
+        <div class="error-icon" aria-hidden="true">!</div>
+        <h2>Unable to load lessons</h2>
+        <p id="lesson-error-msg">The server could not be reached.</p>
+        <button id="retry-load-btn" class="btn primary" type="button">Retry</button>
       </div>
+
+      <article id="lesson-content" class="lesson-content hidden">
+        <div class="lesson-meta">
+          <div class="lesson-meta-left">
+            <span id="lesson-track" class="pill">Part 1: CLI</span>
+            <span id="lesson-done-pill" class="done-pill hidden">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              Completed
+            </span>
+          </div>
+          <span id="lesson-progress" class="progress">1 / 5</span>
+        </div>
+
+        <h2 id="lesson-title">Loading…</h2>
+        <p id="lesson-summary" class="summary"></p>
+
+        <div id="lesson-concepts" class="concepts" aria-label="Key concepts"></div>
+        <div id="lesson-body" class="lesson-body"></div>
+
+        <details id="hint-box" class="hint-box">
+          <summary>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            Need a hint?
+          </summary>
+          <div class="hint-inner">
+            <p id="lesson-hint"></p>
+            <div id="expected-out-wrap" class="expected-out hidden">
+              <span class="expected-label">Expected outcome</span>
+              <code id="lesson-expected"></code>
+            </div>
+          </div>
+        </details>
+
+        <div id="completion-banner" class="completion-banner hidden" role="status">
+          <div class="completion-banner-icon" aria-hidden="true">★</div>
+          <div>
+            <strong>Tour Complete!</strong>
+            <p>You have passed all 5 interactive Privateer CLI &amp; SDK modules.</p>
+          </div>
+        </div>
+
+        <nav class="lesson-nav" aria-label="Lesson step navigation">
+          <button id="prev-btn" class="btn secondary" type="button">&larr; Previous</button>
+          <button id="next-btn" class="btn secondary" type="button">Next &rarr;</button>
+        </nav>
+      </article>
     </section>
 
-    <section class="runner-pane">
+    <div id="pane-splitter" class="pane-splitter" role="separator" aria-orientation="vertical" aria-label="Resize lesson and sandbox panes" tabindex="0" title="Drag to resize panes (double-click to reset)"></div>
+
+    <section id="runner-pane" class="runner-pane" aria-label="Interactive code sandbox">
       <div class="editor-header">
-        <span id="editor-label">Interactive Sandbox</span>
+        <div class="editor-title-group">
+          <span id="editor-label" class="editor-label">Interactive Sandbox</span>
+          <span id="modified-badge" class="modified-badge hidden">Modified</span>
+        </div>
         <div class="editor-actions">
-          <button id="reset-btn" class="btn secondary" title="Reset snippet">Reset</button>
-          <button id="run-btn" class="btn primary" title="Run (Ctrl+Enter)">&#9654; Run</button>
+          <button id="reset-btn" class="btn secondary" type="button" title="Reset code to starter template">Reset</button>
+          <button id="run-btn" class="btn primary" type="button" title="Run snippet (Ctrl+Enter or Cmd+Enter)">
+            <span id="run-spinner" class="spinner hidden" aria-hidden="true"></span>
+            <span id="run-btn-icon" aria-hidden="true">&#9654;</span>
+            <span id="run-btn-text">Run</span>
+            <kbd class="kbd-hint" id="run-kbd">Ctrl+↵</kbd>
+          </button>
         </div>
       </div>
-      <textarea id="code-editor" spellcheck="false" aria-label="Code or config editor"></textarea>
-      <div class="output-header">
-        <span>Output</span>
-        <span id="run-status" class="status-badge">Ready</span>
+
+      <div id="quick-commands" class="quick-commands hidden" aria-label="Quick commands">
+        <span class="quick-commands-label">Try:</span>
+        <div id="quick-commands-list" class="quick-commands-list"></div>
       </div>
-      <pre id="output-box" class="output-box">Click Run (or press Ctrl+Enter) to execute this step.</pre>
+
+      <div class="editor-shell">
+        <div id="line-numbers" class="line-numbers" aria-hidden="true">1</div>
+        <textarea id="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-label="Code or config editor" placeholder="Write your command, config, or Go code here…"></textarea>
+      </div>
+
+      <div class="editor-statusbar">
+        <span id="cursor-pos">Ln 1, Col 1</span>
+        <span id="editor-hint-keys">Tab: indent · Esc: exit editor · Ctrl+Enter: run</span>
+        <span id="byte-counter">0 B / 16 KB</span>
+      </div>
+
+      <div class="output-header">
+        <div class="output-title-group">
+          <span>Output</span>
+          <span id="run-duration" class="duration-label hidden"></span>
+        </div>
+        <div class="output-actions">
+          <span id="run-status" class="status-badge" aria-live="polite">Ready</span>
+          <button id="copy-output-btn" class="icon-btn small" type="button" title="Copy output" aria-label="Copy output">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+          <button id="clear-output-btn" class="icon-btn small" type="button" title="Clear output" aria-label="Clear output">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <pre id="output-box" class="output-box state-idle" aria-live="polite" tabindex="0">Click Run (or press Ctrl+Enter) to execute this step.</pre>
     </section>
   </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <script src="/app.js"></script>
 </body>

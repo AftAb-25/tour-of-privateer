@@ -2,17 +2,18 @@ package main
 
 // Lesson represents one module in the interactive Tour of Privateer.
 type Lesson struct {
-	ID          string   `json:"id"`
-	Track       string   `json:"track"` // "cli" or "sdk"
-	Number      int      `json:"number"`
-	Title       string   `json:"title"`
-	Summary     string   `json:"summary"`
-	Concepts    []string `json:"concepts"`
-	BodyHTML    string   `json:"bodyHtml"`
-	RunnerMode  string   `json:"runnerMode"` // "env", "config", "go_embed", "go_step"
-	StarterCode string   `json:"starterCode"`
-	Hint        string   `json:"hint"`
-	ExpectedOut string   `json:"expectedOut"`
+	ID            string   `json:"id"`
+	Track         string   `json:"track"` // "cli" or "sdk"
+	Number        int      `json:"number"`
+	Title         string   `json:"title"`
+	Summary       string   `json:"summary"`
+	Concepts      []string `json:"concepts"`
+	BodyHTML      string   `json:"bodyHtml"`
+	RunnerMode    string   `json:"runnerMode"` // "env", "config", "go_embed", "go_step"
+	StarterCode   string   `json:"starterCode"`
+	QuickCommands []string `json:"quickCommands,omitempty"`
+	Hint          string   `json:"hint"`
+	ExpectedOut   string   `json:"expectedOut"`
 }
 
 func getLessons() []Lesson {
@@ -42,6 +43,11 @@ pvtr env</code></pre>
 <p>Click <strong>Run</strong> to probe your local <code>pvtr</code> binary (or view simulated output if <code>pvtr</code> is not on <code>PATH</code> yet).</p>
 `,
 			StarterCode: "pvtr env",
+			QuickCommands: []string{
+				"pvtr env",
+				"pvtr version",
+				"pvtr version --verbose",
+			},
 			Hint:        "pvtr env reads ~/.privateer/bin/plugins.json (or --binaries-path) and checks ./config.yml then ~/.privateer/config.yml.",
 			ExpectedOut: "Binary: pvtr | Config: none | Plugins Dir: ~/.privateer/bin | Plugins: none",
 		},
@@ -73,6 +79,11 @@ pvtr list --installed</code></pre>
 <p><em>Tip:</em> On Windows, <code>pvtr install --local .\my-plugin.exe</code> registers the coordinate as <code>local/my-plugin.exe</code>.</p>
 `,
 			StarterCode: "pvtr list --installed",
+			QuickCommands: []string{
+				"pvtr list --installed",
+				"pvtr list --installable",
+				"pvtr list",
+			},
 			Hint:        "Check plugins.json inside your binaries directory to see the pinned signerIdentity and indexDigest fields.",
 			ExpectedOut: "| Plugin | Version | Installed | In Current Config |",
 		},
@@ -113,7 +124,7 @@ targets:
       owner: privateerproj
       repo: pvtr`,
 			Hint:        "Make sure top-level uses targets: (not legacy services:), and every target defines plugin, policy.catalogs, and policy.applicability.",
-			ExpectedOut: "Valid pvtr config: 1 target(s) configured (my-repo -> openssf/github-repo).",
+			ExpectedOut: "Config validation passed! 1 target(s) configured (my-repo -> openssf/github-repo).",
 		},
 		{
 			ID:         "scaffold-plugin",
@@ -171,7 +182,7 @@ func CatalogDir() string {
   <li>Returns <code>"Passed"</code> when <code>docText</code> mentions an email (<code>@</code>) or <code>advisories</code> (case-insensitive).</li>
   <li>Returns <code>"Failed"</code> otherwise.</li>
 </ol>
-<p>Click <strong>Run</strong> to execute real <code>go test -v</code> against 3 test cases!</p>
+<p>Click <strong>Run</strong> to execute real <code>go test -v</code> against 4 test cases!</p>
 `,
 			StarterCode: `package lesson
 
@@ -187,7 +198,7 @@ func CheckSecurityContacts(hasSecurityDoc bool, docText string) (string, string)
 	return "NotRun", "TODO: inspect docText for '@' or 'advisories'"
 }`,
 			Hint:        "Return \"Failed\" when !hasSecurityDoc; otherwise lowercase docText and check strings.Contains(lower, \"@\") || strings.Contains(lower, \"advisories\").",
-			ExpectedOut: "PASS: TestCheckSecurityContacts (all 3 cases)",
+			ExpectedOut: "PASS: TestCheckSecurityContacts (all 4 cases)",
 		},
 	}
 }
